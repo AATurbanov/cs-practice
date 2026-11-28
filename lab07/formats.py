@@ -16,9 +16,6 @@ def csv_to_records(text: str) -> list[dict]:
 
     return records
 
-
-# print(csv_to_records("id,город\n1,Азов\n2,Шахты"))
-# # [{"id": "1", "город": "Азов"}, {"id": "2", "город": "Шахты"}]
 def parse_type(value):
     if value.lower() == 'no' or value.lower() == 'false':
         value = False
@@ -59,7 +56,10 @@ def parse_settings(lines: list[str]) -> dict:
 
         else:
             key, value = (line.split(':'))[0].strip(), (line.split(':')[1]).strip()
+            if (value[0] == '"' and value[-1] == '"') or value[0] == "'" and value[-1] == "'":
+                value = value[1:-1]
             settings[key] = parse_type(value)
+
 
 
 
@@ -76,4 +76,3 @@ def merge_by_key(rows: list[dict], extra: dict, key: str = 'id') -> list[dict]:
 def records_to_json(records: list[dict]) -> str:
     return json.dumps(records, sort_keys=True, indent=2, ensure_ascii=False)
 
-print(parse_settings([""]))
