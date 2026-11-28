@@ -44,7 +44,7 @@ def parse_settings(lines: list[str]) -> dict:
     for line in lines:
         line = line.split('#')[0].strip()
         if line == '' or line == '':
-            settings[''] = ""
+            continue
 
         elif len(line.split(':')) == 1 or line.split(':')[1].strip() == '':
             if not line.startswith('- '):
