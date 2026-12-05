@@ -8,11 +8,11 @@ def vector_report(values: list[float]) -> dict:
     result = {}
     values = np.array(values)
 
-    result['third'] = values[2]
-    result['last'] = values[-1]
-    result['middle'] = values[2:6]
-    result['every_second'] = values[::2]
-    result['reversed'] = values[::-1]
+    result['third'] = float(values[2])
+    result['last'] = float(values[-1])
+    result['middle'] = values[2:6].tolist()
+    result['every_second'] = values[::2].tolist()
+    result['reversed'] = values[::-1].tolist()
 
     return result
 
@@ -39,4 +39,6 @@ def celsius_to_fahrenheit(values: list[float]) -> list[float]:
 
     return (values * 9 / 5 + 32).tolist()
 
+
+print(vector_report([0, 3, 6, 9, 12, 15, 18, 2]))
 
