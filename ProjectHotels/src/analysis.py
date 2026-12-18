@@ -34,3 +34,14 @@ def max_bookings(table: list) -> tuple: #Неделя с наибольшим ч
 
     return max(weeks.items(), key=lambda item: item[1])
 
+def month_bookings(table: list) -> dict: #Брони по месяцам
+    months = {}
+    for record in table:
+        if record['arrival_date_year'] == '2016':
+            if record['arrival_date_month'] not in months:
+                months[record['arrival_date_month']] = 0
+
+            months[record['arrival_date_month']] += 1
+
+    return months
+
