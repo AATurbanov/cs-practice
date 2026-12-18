@@ -1,6 +1,8 @@
 import csv
 import analysis as an
 import numpy as np
+import matplotlib.pyplot as plt
+from collections import Counter
 
 with open('../data/hotel_bookings.csv') as csvfile:
     table = list(csv.DictReader(csvfile))
@@ -35,6 +37,26 @@ np_table = np.array([an.column(table, 'adults', dtype=int), an.column(table, 'ch
 np_table = np_table.T
 print(np_table.shape)
 print(np_table[:3, :2])
+
+#Matpotlib
+
+fig, ax = plt.subplots()
+ax.plot([k[:3] for k in month.keys()], month.values(), marker='o')
+ax.set_title("Бронирования по месяцам (2016 г)")
+ax.set_xlabel("Месяц")
+ax.set_ylabel("Количество броней")
+fig.savefig("../charts/by_month.png", dpi=160, bbox_inches="tight")
+
+
+meal = an.column(table, 'meal')
+categories = list(set(meal))
+fig, ax = plt.subplots()
+ax.bar(categories, [dict(Counter(meal))[c] for c in categories])
+ax.set_title("Питание")
+ax.set_xlabel("Категория")
+ax.set_ylabel("Количество, чел")
+fig.savefig("../charts/by_category.png", dpi=160, bbox_inches="tight")
+
 
 
 
