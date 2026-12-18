@@ -5,3 +5,19 @@ def parse(table: list) -> list:
                 table.remove(record)
 
     return table
+
+def average_bookings(table: list) -> float: #Среднее количество неотмененных броней
+    years = {}
+    for record in table:
+        if record['is_canceled'] == '0':
+            if record['arrival_date_year'] not in years:
+                years[record['arrival_date_year']] = [0, set()]
+
+            years[record['arrival_date_year']][0] += 1
+            years[record['arrival_date_year']][1].add(record['arrival_date_month'])
+
+    result = 0
+    for year in years:
+        result += years[year][0] / len(years[year][1])
+
+    return result
