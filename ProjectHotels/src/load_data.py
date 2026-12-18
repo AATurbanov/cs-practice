@@ -18,6 +18,7 @@ with open('../results/answers.txt', 'w', encoding='utf-8') as ans:
         ans.write(f'{m[0]}: {m[1]}\n')
     ans.write(f'Количество броней в курортном отеле: {resort_city_hotels["Resort Hotel"]}\n')
     ans.write(f'Количество броней в городском отеле: {resort_city_hotels["City Hotel"]}\n')
+    ans.write(f'Доля отмененных броней: {an.canceled_bookings(table):.2f}%\n')
 
 
 

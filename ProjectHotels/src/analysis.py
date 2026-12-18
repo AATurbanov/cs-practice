@@ -55,3 +55,11 @@ def resort_city(table: list) -> dict: #Брони в курортных и го�
 
     return result
 
+def canceled_bookings(table: list) -> float: #Процент отмененных броней
+    canceled_bookings = 0
+    for record in table:
+        if record['is_canceled'] == '1':
+            canceled_bookings += 1
+
+    return canceled_bookings / len(table) * 100
+
