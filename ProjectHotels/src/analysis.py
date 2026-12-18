@@ -63,3 +63,13 @@ def canceled_bookings(table: list) -> float: #Процент отмененны�
 
     return canceled_bookings / len(table) * 100
 
+def column(table: list, column_name: str, dtype=None) -> list: #Столбец ввиде списка
+    column = []
+    for record in table:
+        column.append(record[column_name])
+
+    if dtype is not None:
+        column = list(map(dtype, column))
+
+    return column
+
