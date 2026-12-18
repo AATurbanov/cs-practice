@@ -45,3 +45,13 @@ def month_bookings(table: list) -> dict: #Брони по месяцам
 
     return months
 
+def resort_city(table: list) -> dict: #Брони в курортных и городских отелях
+    result = {'Resort Hotel': 0, 'City Hotel': 0}
+    for record in table:
+        if record['hotel'] == 'Resort Hotel':
+            result['Resort Hotel'] += 1
+        if record['hotel'] == 'City Hotel':
+            result['City Hotel'] += 1
+
+    return result
+
