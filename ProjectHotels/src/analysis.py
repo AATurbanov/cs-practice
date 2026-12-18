@@ -21,3 +21,16 @@ def average_bookings(table: list) -> float: #Среднее количество
         result += years[year][0] / len(years[year][1])
 
     return result
+
+def max_bookings(table: list) -> tuple: #Неделя с наибольшим числом броней
+    weeks = {}
+    for record in table:
+        if record['arrival_date_year'] == '2016':  #Сравниваются только недели 2016 года потому, что
+                                                   # это единственный год в котором данные есть на все 12 месяцев
+            if record['arrival_date_week_number'] not in weeks:
+                weeks[record['arrival_date_week_number']] = 0
+
+            weeks[record['arrival_date_week_number']] += 1
+
+    return max(weeks.items(), key=lambda item: item[1])
+
