@@ -73,3 +73,10 @@ def column(table: list, column_name: str, dtype=None) -> list: #Столбец �
 
     return column
 
+def adults(table: list) -> list:
+    adults = []
+    for record in table:
+        if record['is_canceled'] == '0':
+            adults.append(int(record['adults']))
+
+    return adults

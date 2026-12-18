@@ -57,7 +57,21 @@ ax.set_xlabel("Категория")
 ax.set_ylabel("Количество, чел")
 fig.savefig("../charts/by_category.png", dpi=160, bbox_inches="tight")
 
+adults = an.adults(table)
+fig, ax = plt.subplots()
+ax.hist(adults)
+ax.set_xlim(0, 5)
+ax.set_title('Количество взрослых')
+ax.set_xlabel('Количество чел.')
+ax.set_ylabel('Количество броней')
+fig.savefig("../charts/by_adults.png", dpi=160, bbox_inches="tight")
 
+fig, ax = plt.subplots()
+ax.scatter(['Взрослые', 'Дети'], [sum(np_table[:, 0]), sum(np_table[:, 1])])
+ax.set_xlim(-1, 2)
+ax.set_title('Взрослые и дети')
+ax.set_ylabel('Количество, чел.')
+fig.savefig("../charts/adults_children.png", dpi=160, bbox_inches="tight" )
 
 
 
